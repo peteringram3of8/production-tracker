@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Production Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/css/app.css"/>
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-mark"></span>
+          <span class="logo-text">Production Tracker</span>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-ghost" id="import-btn">↑ Import CSV / Excel</button>
+          <button class="btn btn-primary" id="new-order-btn">+ New Order</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <div id="alerts"></div>
+
+      <div class="metrics" id="metrics"></div>
+
+      <div class="toolbar">
+        <input type="text" class="search-input" placeholder="Search orders or customers…" id="search"/>
+        <select class="select" id="filter-status">
+          <option value="">All statuses</option>
+          <option value="on-track">On track</option>
+          <option value="at-risk">At risk</option>
+          <option value="overdue">Overdue</option>
+          <option value="complete">Complete</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table" id="table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Placed</th>
+              <th>ETC</th>
+              <th>Last Contact</th>
+              <th>Progress</th>
+              <th>Items</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <div id="empty-state" class="empty-state" style="display:none">
+          <p>No orders yet. Import a CSV or create your first order.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ORDER MODAL -->
+  <div class="modal-overlay" id="order-modal" style="display:none">
+    <div class="modal modal-lg" id="order-modal-content"></div>
+  </div>
+
+  <!-- NEW ORDER MODAL -->
+  <div class="modal-overlay" id="new-order-modal" style="display:none">
+    <div class="modal" id="new-order-content"></div>
+  </div>
+
+  <!-- IMPORT MODAL -->
+  <div class="modal-overlay" id="import-modal" style="display:none">
+    <div class="modal" id="import-content"></div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
